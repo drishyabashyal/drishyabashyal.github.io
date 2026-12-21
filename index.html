@@ -1209,7 +1209,7 @@ async function mountVehicle(el){
  }catch(e){fail(e)}
 }
 const mvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mvo.unobserve(e.target);mountVehicle(e.target)}}),{rootMargin:'400px'});
-const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760,MB={m1:'4.2',m2:'8.1',vr:'5.8',bwb:'0.7'};
+const LITE=false,MB={m1:'4.2',m2:'8.1',vr:'5.8',bwb:'0.7'};
 $$('.mv').forEach(el=>{const v=el.dataset.v;
  if(!LITE)return mvo.observe(el);
  const msg=el.querySelector('.vmsg');msg.hidden=true;
