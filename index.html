@@ -279,6 +279,8 @@ header.solid{background:rgba(2,13,23,.82);backdrop-filter:blur(12px);-webkit-bac
 .vhead h3{margin:0;font:900 clamp(32px,4vw,44px)/1 "Big Shoulders Display";letter-spacing:.02em;color:var(--ink)}
 .vhead span{color:var(--mute);font-size:15px}
 .mv{aspect-ratio:4/3;min-height:0;touch-action:pan-y;cursor:grab}
+.mv{width:100%;align-self:start}
+@media(max-width:960px){.mv{aspect-ratio:auto;height:min(68vw,600px);min-height:240px}}
 .mv canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .mv .tip{position:absolute;z-index:2;pointer-events:none;padding:5px 10px;border-radius:8px;background:rgba(2,13,23,.88);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap;transform:translate(-50%,-140%)}
 .mv .hint{z-index:1}
