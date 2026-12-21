@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')}catch(e){}</script>
 <style>
+html{overflow-x:hidden}
 /* VOICE occasion: a personal portfolio that should feel like a studio-built launch site
    IDEA an AUV's sonar console: you dive from the surface down the page, pings find her work
    PICTURE a live sonar scope cycling real photos of her vehicles, plus a clickable blueprint of MARV V2.0
@@ -27,7 +28,7 @@
 :root{color-scheme:dark;--abyss:#020d17;--deep:#05213a;--sea:#0a3d5f;--ink:#eaf6ff;--mute:#9dbdd1;--dim:#5f8299;--sonar:#3ff0d2;--gold:#ffd21f;--red:#ff4b5c;--line:rgba(157,210,240,.16);--card:rgba(8,40,66,.55);--d:0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--abyss);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--abyss);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit}
@@ -258,7 +259,10 @@ header.solid{background:rgba(2,13,23,.82);backdrop-filter:blur(12px);-webkit-bac
 .engfig{margin:0 0 20px;padding:clamp(12px,1.6vw,18px);border:1px solid var(--line);border-radius:18px;background:rgba(2,16,28,.72)}
 .engfig img{width:100%;display:block;border-radius:10px}
 .engfig figcaption{margin-top:10px;color:var(--mute);font-size:15px}
-.engfig .scroll img{min-width:620px}
+.engfig{max-width:100%;min-width:0;overflow:hidden}
+.scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.engfig .scroll img{min-width:0;width:100%;height:auto}
+@media(max-width:700px){.sysd{min-width:560px}}
 .enggrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.enggrid{grid-template-columns:1fr}}
 .sysd{width:100%;min-width:620px;display:block}
