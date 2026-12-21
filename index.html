@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://drishyabashyal.com/">
 <title>Drishya Bashyal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:title" content="Drishya Bashyal: underwater robot hardware">
@@ -982,7 +988,7 @@ $('#iname').innerHTML=[...nm].map(c=>c===' '?'<span class="gap"> </span>':`<span
 let ci=0;$$('#hname .ln').forEach((l,j)=>{l.innerHTML=[...l.dataset.t].map(c=>`<span class="ch" style="--i:${ci++}">${c}</span>`).join('')});
 const hn=$('#hname');
 function endIntro(){const it=$('#intro');if(!it||it.dataset.done)return;it.dataset.done=1;it.classList.add('out');hn.style.setProperty('--base','.25s');hn.classList.remove('wait');setTimeout(()=>it.remove(),1000)}
-let seen=false;try{seen=!!localStorage.getItem('db-intro');localStorage.setItem('db-intro','1')}catch(e){}
+const seen=false;
 if(RM||seen){hn.classList.remove('wait');$('#intro').remove()}else{$('#intro').addEventListener('click',endIntro);addEventListener('keydown',endIntro,{once:true});setTimeout(endIntro,1700)}
 
 /* ---------- marine snow ---------- */
