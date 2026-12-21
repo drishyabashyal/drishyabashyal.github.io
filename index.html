@@ -262,7 +262,17 @@ header.solid{background:rgba(2,13,23,.82);backdrop-filter:blur(12px);-webkit-bac
 .engfig{max-width:100%;min-width:0;overflow:hidden}
 .scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .engfig .scroll img{min-width:0;width:100%;height:auto}
-@media(max-width:700px){.sysd{min-width:560px}}
+.sysm{display:none;list-style:none;margin:0;padding:0;gap:8px}
+.sysm li{border-radius:12px;padding:10px 12px;background:#0d3350;border:1.5px solid #e6edf3;color:#cfe6f5;font-size:15px;line-height:1.35}
+.sysm strong{display:block;color:#fff;font-size:16px}.sysm span{color:#9fb3c4;font-size:14px}
+.sysm li.b{background:#2b1a0d;border-color:#ff6a00}.sysm li.p{border-color:#7fc0ff}
+.sysm li.ar,.sysm li.note{background:none;border:0;padding:0 4px;text-align:center;color:#9fb3c4;font-size:14px}
+.sysm li.ar::before{content:"↓ ";color:#e6edf3}
+.sysm li.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;background:none;border:0;padding:0}
+.sysm .c,.sysm .y{border-radius:12px;padding:10px 12px;background:#0d3350;border:1.5px solid #00e5a0}
+.sysm .y{background:#3a3006;border-color:#ffd400}.sysm li.c{border-color:#00e5a0}
+@media(max-width:700px){.sysw{display:none}.sysm{display:grid}}
+
 .enggrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.enggrid{grid-template-columns:1fr}}
 .sysd{width:100%;min-width:620px;display:block}
@@ -676,7 +686,7 @@ details.more[open] summary::after{content:"–"}
     <figure class="engfig rv"><div class="scroll"><img src="marv2-dims.png" alt="MARV V2.0 side and front views: frame 858 mm long, 440 mm wide and 445 mm tall" loading="lazy"></div>
       <figcaption>MARV V2.0 frame: 858 × 440 × 445 mm (33.8 × 17.3 × 17.5 in), measured from my CAD. Thrusters stick out past the frame.</figcaption></figure>
     <div class="enggrid">
-      <figure class="engfig rv"><div class="scroll"><svg class="sysd" viewBox="0 0 760 420" role="img" aria-label="MARV V2.0 system diagram: battery hull feeds the power board in the main hull, which powers eight ESCs and T200 thrusters and, through buck converters, the Jetson, ESP32 and flight controller; ZED X camera and Ping360 sonar connect to the Jetson">
+      <figure class="engfig rv"><div class="scroll sysw"><svg class="sysd" viewBox="0 0 760 420" role="img" aria-label="MARV V2.0 system diagram: battery hull feeds the power board in the main hull, which powers eight ESCs and T200 thrusters and, through buck converters, the Jetson, ESP32 and flight controller; ZED X camera and Ping360 sonar connect to the Jetson">
         <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e6edf3"/></marker></defs>
         <rect x="8" y="8" width="744" height="404" rx="16" fill="#04192b" stroke="#1d4766"/>
         <rect x="24" y="150" width="140" height="120" rx="12" fill="#2b1a0d" stroke="#ff6a00" stroke-width="2"/><text x="94" y="180" text-anchor="middle" class="h">Battery hull</text><text x="94" y="205" text-anchor="middle">6 in · 300 mm</text><text x="94" y="228" text-anchor="middle">LiPo (choosing)</text>
@@ -695,7 +705,17 @@ details.more[open] summary::after{content:"–"}
         <rect x="604" y="290" width="122" height="56" rx="10" fill="#3a3006" stroke="#ffd400"/><text x="665" y="316" text-anchor="middle" class="h">8 × T200</text><text x="665" y="335" text-anchor="middle" class="s">4 vert · 4 horiz</text>
         <path d="M570 318h30" class="w" marker-end="url(#sa)"/>
         <text x="665" y="378" text-anchor="middle" class="s">via 10–13 WetLink penetrators</text>
-      </svg></div><figcaption>MARV V2.0 electronics, as planned. The power board and kill switch are still in progress.</figcaption></figure>
+      </svg></div>
+      <ol class="sysm" aria-label="MARV V2.0 electronics, top to bottom">
+        <li class="b"><strong>Battery hull</strong><span>6 in · 300 mm · LiPo (choosing)</span></li>
+        <li class="ar">cable into the main hull</li>
+        <li class="p"><strong>Power board</strong><span>fuse · MOSFET · regulators · kill switch (planned)</span></li>
+        <li class="ar">splits into</li>
+        <li class="two"><div class="c"><strong>2 buck converters</strong><span>power the computers</span></div><div class="y"><strong>8 ESCs</strong><span>power the thrusters</span></div></li>
+        <li class="two"><div class="c"><strong>Jetson Orin Nano</strong><span>with ZED X camera + Ping360 sonar</span></div><div class="y"><strong>8 × T200</strong><span>4 vertical · 4 horizontal</span></div></li>
+        <li class="c"><strong>ESP32 + flight controller</strong><span>also on the buck converters</span></li>
+        <li class="note">Cables leave the hull through 10–13 WetLink penetrators</li>
+      </ol><figcaption>MARV V2.0 electronics, as planned. The power board and kill switch are still in progress.</figcaption></figure>
       <figure class="engfig rv"><img src="marv-cad.jpg" alt="MARV V2.0 full assembly in Fusion 360" loading="lazy"><figcaption>The full MARV V2.0 assembly in Fusion 360, which the 3D viewer above is built from.</figcaption></figure>
     </div>
   </div>
