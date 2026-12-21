@@ -1,0 +1,1 @@
+window.GLBN=window.GLBN||{};window.GLBN["bwb.glb"]=1;

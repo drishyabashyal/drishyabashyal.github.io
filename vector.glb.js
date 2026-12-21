@@ -1,0 +1,1 @@
+window.GLBN=window.GLBN||{};window.GLBN["vector.glb"]=3;

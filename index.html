@@ -50,6 +50,10 @@ h1,h2,h3{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;li
 @keyframes cruiseR{from{transform:translateX(130vw) scaleX(-1)}to{transform:translateX(-30vw) scaleX(-1)}}
 @keyframes bob{50%{transform:translateY(14px) rotate(1.5deg)}}
 .glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(63,240,210,.10),transparent);pointer-events:none;z-index:-1;transform:translate(-999px,-999px)}
+/* plain background */
+#sea{background:#061a2b}
+#seabed,#snow,.rays,.swim,.glow,.shade{display:none!important}
+.band.calm{background:#0a2337!important}
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:radial-gradient(80% 60% at 50% 50%,#062c4a,#010812);cursor:pointer;overflow:hidden}
 .anim #intro{display:grid}
@@ -484,6 +488,7 @@ details.more[open] summary::after{content:"–"}
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="links" id="links">
       <li><a href="#marv">MARV</a></li>
+      <li><a href="#concepts">Concepts</a></li>
       <li><a href="#cases">Case studies</a></li>
       <li><a href="#journey">Journey</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -577,6 +582,26 @@ details.more[open] summary::after{content:"–"}
       <div class="explore">
         <div class="bp mv" id="mv-m2" data-v="m2"><span class="vmsg">Loading MARV 2…</span><span class="tip" hidden></span><span class="vread" hidden></span><span class="hint">Drag to spin · tap a part</span></div>
         <div class="side"><ul class="plist" id="pl-m2"></ul><p class="wiph">Not in the 3D model yet</p><ul class="wips" id="wp-m2"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="concepts">
+  <div class="wrap">
+    <div class="shead rv"><div><span class="num">Concept designs</span><h2>Glider <em>ROVs</em></h2></div><p>My own ideas for an ROV that can hover like a BlueROV but glide for long range. Both are still on the drawing board.</p></div>
+    <div class="veh rv" id="v-vr">
+      <div class="vhead"><h3>Vector ROV</h3><span>Manta wing with two F-35B-style swivel jets · concept</span></div>
+      <div class="explore">
+        <div class="bp mv" id="mv-vr" data-v="vr"><span class="vmsg">Loading Vector ROV…</span><span class="tip" hidden></span><span class="vread" hidden></span><span class="hint">Drag to spin · tap a part</span></div>
+        <div class="side"><ul class="plist" id="pl-vr"></ul><p class="wiph">Not in the 3D model yet</p><ul class="wips" id="wp-vr"></ul></div>
+      </div>
+    </div>
+    <div class="veh rv" id="v-bwb">
+      <div class="vhead"><h3>Blended Wing-Body</h3><span>B-2 style flying wing with tilt-rotor jets · concept</span></div>
+      <div class="explore">
+        <div class="bp mv" id="mv-bwb" data-v="bwb"><span class="vmsg">Loading the blended wing-body…</span><span class="tip" hidden></span><span class="vread" hidden></span><span class="hint">Drag to spin · tap a part</span></div>
+        <div class="side"><ul class="plist" id="pl-bwb"></ul><p class="wiph">Not in the 3D model yet</p><ul class="wips" id="wp-bwb"></ul></div>
       </div>
     </div>
   </div>
@@ -868,8 +893,47 @@ const PARTS=[
   imgs:[['img09.jpg','Launcher prototype'],['img10.jpg','Dropper prototype']],
   p:['Last year RoboSub had a torpedo task, and we\'re hoping it\'s back this year. These prototypes are for MARV V2.0.','Our teammates at the Gulf Coast campus are building the launcher. I\'ll take on the dropper and adapt it to fit the vehicle.'],
   tools:['Fusion 360','3D printing','Teamwork']}
+,
+ /* ---------- Concept: Vector ROV ---------- */
+ {id:'vr-shell',v:'vr',inModel:1,c:'#e8eef4',t:'Faired body shell',s:'plan',st:'Vector ROV · concept',me:'My concept and design.',
+  p:['One faired shell wraps the hull so the whole ROV looks like a single piece. It prints in panels, top and bottom, with pyramid-shaped mounts for the jets.'],tools:['Fusion 360','3D printing','Multi-color print']},
+ {id:'vr-hull',v:'vr',inModel:1,c:'#30363d',t:'Hull',s:'plan',st:'Vector ROV · concept',
+  p:['A Blue Robotics 6 inch, 300 mm enclosure sits inside the shell, with the front left open for a camera.'],tools:['Blue Robotics']},
+ {id:'vr-wing',v:'vr',inModel:1,c:'#9fb8cc',t:'Manta wing',s:'plan',st:'Vector ROV · about 720 mm span',
+  p:['The wing lets it glide like an underwater glider for long range, instead of burning battery on thrusters the whole time. The goal is to trim it as close to exactly neutral buoyancy as possible.'],tools:['Hydrodynamics','Buoyancy trim']},
+ {id:'vr-elevon',v:'vr',inModel:1,c:'#3ee6ff',t:'Elevons & pitch flap',s:'plan',st:'Vector ROV · concept',
+  p:['Control surfaces steer it while it glides. The elevons mix pitch and roll, and a center flap adds extra pitch.'],tools:['Control surfaces']},
+ {id:'vr-jet',v:'vr',inModel:1,c:'#ffd400',t:'Swivel jets',s:'plan',st:'Vector ROV · 2 T200s',
+  p:['Two T200 thrusters sit on F-35B-style swivel nozzles at the sides of the hull, so the thrust can point almost any direction with just two thrusters.','Three servos per nozzle drained the battery, so the next version swaps them for tilt-rotor jets. That became the blended wing-body below.'],tools:['Blue Robotics T200','Thrust vectoring']},
+ {id:'vr-servo',v:'vr',inModel:1,c:'#ff6a2b',t:'Servo drives',s:'plan',st:'Vector ROV · concept',
+  p:['Each nozzle joint is gear-driven by a DFRobot 35 kg, 360° waterproof servo. Every mount uses M3 heat-set inserts, so parts can be swapped.'],tools:['DFRobot SER0067','Gears','Heat-set inserts']},
+ /* ---------- Concept: Blended wing-body ---------- */
+ {id:'bwb-shell',v:'bwb',inModel:1,c:'#e8eef4',t:'Faired body',s:'plan',st:'Blended wing-body · concept',me:'My concept and design.',
+  p:['A printed fairing blends the round hull into the wing, then tapers into a tail boom so water leaves the body smoothly. A handle on top makes it easy to lift out of the pool.'],tools:['Fusion 360','3D printing']},
+ {id:'bwb-hull',v:'bwb',inModel:1,c:'#30363d',t:'Hull',s:'plan',st:'Blended wing-body · 6 inch tube',
+  p:['A Blue Robotics-style 6 inch aluminum tube holds the electronics. Bolted flanges seal both ends, and two lights sit under the front either side of the dome.'],tools:['Blue Robotics','O-ring seals']},
+ {id:'bwb-dome',v:'bwb',inModel:1,c:'#5fb8e8',t:'Camera dome',s:'plan',st:'Blended wing-body · concept',
+  p:['A clear acrylic dome on the nose, with the camera looking straight ahead through it.'],tools:['Acrylic dome','Camera']},
+ {id:'bwb-wing',v:'bwb',inModel:1,c:'#5d6f86',t:'Blended wing',s:'plan',st:'Blended wing-body · about 790 mm span',
+  p:['A swept flying-wing shape, like a B-2, that blends right into the hull. More lift and less drag means longer glides on the same battery.','Each side prints as three panels that screw together along the seams, so it fits on a normal printer bed.'],tools:['Hydrodynamics','Drag reduction','3D printing']},
+ {id:'bwb-elevon',v:'bwb',inModel:1,c:'#3ee6ff',t:'Elevons',s:'plan',st:'Blended wing-body · 4 surfaces',
+  p:['Two elevons per side along the back edge of the wing, on pin hinges. They handle pitch and roll while it glides.'],tools:['Control surfaces','Pin hinges']},
+ {id:'bwb-servo',v:'bwb',inModel:1,c:'#ff6a2b',t:'Elevon servos & linkages',s:'plan',st:'Blended wing-body · concept',
+  p:['Each elevon has its own waterproof servo in a small pod under the wing, with a horn and pushrod to the control surface.'],tools:['Waterproof servos','Pushrods']},
+ {id:'bwb-tilt',v:'bwb',inModel:1,c:'#b48cff',t:'Worm-drive tilt gearboxes',s:'plan',st:'Blended wing-body · 2 gearboxes',
+  p:['At each wingtip a small motor turns a worm screw, which turns a gear wheel that tilts the jet. A worm drive holds its angle without power, so it only uses battery while the jet is moving. That fixes the battery drain from the servos in the Vector ROV.'],tools:['Worm gears','Bearings','Gear motors']},
+ {id:'bwb-jet',v:'bwb',inModel:1,c:'#ffd400',t:'Tilt-rotor jets',s:'plan',st:'Blended wing-body · 2 T200s',
+  p:['Two ducted T200 thrusters at the wingtips, each with a 3-blade prop and stator vanes in the duct. Since they tilt, the same two thrusters push it forward, up, down and around.'],tools:['Blue Robotics T200','Tilt-rotor']},
+ {id:'bwb-fin',v:'bwb',inModel:1,c:'#ff8fab',t:'Tail fin',s:'plan',st:'Blended wing-body · concept',
+  p:['A single swept vertical fin on the tail boom keeps it pointing straight while it glides.'],tools:['Stability']},
+ {id:'bwb-skid',v:'bwb',inModel:1,c:'#00e5a0',t:'Belly skids',s:'plan',st:'Blended wing-body · concept',
+  p:['Two rails under the belly so it can sit on the pool deck or the bottom without resting on the hull.'],tools:['PVC or printed rails']},
+ {id:'bwb-buoy',v:'bwb',wip:'Buoyancy engine',c:'#9fd6f0',t:'Buoyancy engine & sliding battery',s:'plan',st:'Blended wing-body · concept',
+  p:['A buoyancy engine changes whether it sinks or floats, and a sliding battery shifts its weight to tip the nose up or down. Together they drive the glide without running the thrusters.'],tools:['Buoyancy engine','Trim']},
+ {id:'bwb-solar',v:'bwb',wip:'Solar deck',c:'#9fd6f0',t:'Pop-up solar deck',s:'plan',st:'Blended wing-body · idea',
+  p:['When the battery drops to about 30%, it surfaces and inflates two long float tubes that lift a flat solar panel deck above the water to recharge. Then it vents the tubes and dives again.'],tools:['Solar','Inflatable floats']}
 ];
-const VEH={m1:{name:'MARV V1.0',model:'marv1.glb'},m2:{name:'MARV V2.0',model:'marv2.glb'}};
+const VEH={m1:{name:'MARV V1.0',model:'marv1.glb',poster:'marv1-poster.webp'},m2:{name:'MARV V2.0',model:'marv2.glb',poster:'marv2-poster.webp'},vr:{name:'Vector ROV',model:'vector.glb',poster:'vector-poster.webp'},bwb:{name:'Blended Wing-Body',model:'bwb.glb',poster:'bwb-poster.webp'}};
 PARTS.forEach(p=>{const L=PARTS.filter(q=>q.v===p.v);p.n=L.indexOf(p)+1;p.of=L.length});
 const PROJ=[
  {id:'sbr',big:1,t:'Self-balancing robot',m:'Personal project · Oct 2026 – now',s:'wip',sl:'Assembled',
@@ -930,7 +994,7 @@ const N=Math.round(Math.min(140,innerWidth/9));
 for(let i=0;i<N;i++)P.push({x:rnd()*innerWidth,y:rnd()*innerHeight,r:rnd()*1.8+.4,v:rnd()*.25+.05,z:rnd(),b:0});
 for(let i=0;i<22;i++)P.push({x:rnd()*innerWidth,y:rnd()*innerHeight,r:rnd()*3+1.5,v:rnd()*.8+.4,z:rnd(),b:1,w:rnd()*6});
 let t=0;
-function frame(){t+=.016;cx.clearRect(0,0,W,H);
+function frame(){return;t+=.016;cx.clearRect(0,0,W,H);
  for(const p of P){
   if(p.b){p.y-=p.v;p.x+=Math.sin(t*2+p.w)*.4;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
    const x=p.x+mx*p.z*14,y=p.y+my*p.z*10;cx.beginPath();cx.arc(x,y,p.r,0,7);cx.strokeStyle='rgba(190,240,255,.35)';cx.lineWidth=1;cx.stroke();cx.beginPath();cx.arc(x-p.r*.35,y-p.r*.35,p.r*.25,0,7);cx.fillStyle='rgba(255,255,255,.5)';cx.fill()}
@@ -1003,7 +1067,7 @@ function drawAUV(x,y,sc,dir){g.save();g.translate(x,y);g.scale(sc*dir,sc);
  g.fillStyle='#0c1418';g.beginPath();g.roundRect(-20,11,40,9,4);g.fill();
  g.fillStyle='#1b252b';[[-52,-24],[40,-24],[-56,2],[44,2]].forEach(([a,b])=>{g.beginPath();g.roundRect(a,b,12,10,3);g.fill()});
  g.fillStyle='#3ff0d2';g.beginPath();g.arc(40,-8,2,0,7);g.fill();g.restore()}
-function frameSea(now){
+function frameSea(now){return;
  const dt=Math.min(.05,(now-lastT)/1000||.016);lastT=now;tt+=dt;
  g.clearRect(0,0,SW,SH);g.drawImage(stat,0,0,SW,SH);
  // caustics on sand
@@ -1068,7 +1132,7 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VIEW={};
 function vhi(v,id){const V=VIEW[v];$$(`#pl-${v} button`).forEach(b=>b.classList.toggle('hi',b.dataset.p===id));if(V)V.hi(id)}
-['m1','m2'].forEach(v=>{
+Object.keys(VEH).forEach(v=>{
  const L=PARTS.filter(p=>p.v===v);
  $(`#pl-${v}`).innerHTML=L.filter(p=>p.inModel).map(p=>`<li><button data-p="${p.id}"><i class="sw" style="background:${p.c}"></i><strong>${esc(p.t)}</strong></button></li>`).join('');
  $(`#wp-${v}`).innerHTML=L.filter(p=>!p.inModel).map(p=>`<li><button data-p="${p.id}"><strong>${esc(p.t)}</strong><small>Adding to the model soon</small></button></li>`).join('');
@@ -1099,11 +1163,11 @@ async function mountVehicle(el){
     for(const k of ['position','normal']){const a=m.geometry.attributes[k];if(a&&a.normalized&&!(a.array instanceof Float32Array)){const s=a.array instanceof Int8Array?127:a.array instanceof Int16Array?32767:a.array instanceof Uint8Array?255:65535,f=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){f[i*3]=Math.max(-1,a.getX(i)/s);f[i*3+1]=Math.max(-1,a.getY(i)/s);f[i*3+2]=Math.max(-1,a.getZ(i)/s)}m.geometry.setAttribute(k,new T.BufferAttribute(f,3))}}
     m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();
     if(!m.geometry.attributes.normal)m.geometry.computeVertexNormals();
-    const col=shade(p.c,cnt[pid]);
-    col.convertSRGBToLinear();const fam=pid.split('-')[1],MR=pid==='m1-corner'?[0,.5]:{frame:[.85,.32],hull:[.55,.32],batt:[.55,.32],corner:[.35,.45],thruster:[.05,.42],brackets:[0,.5],mounts:[0,.5],side:[0,.5],skids:[0,.45],tray:[0,.5]}[fam]||[.1,.5];
+    const col=pid.startsWith('bwb-')?new T.Color(p.c):shade(p.c,cnt[pid]);
+    col.convertSRGBToLinear();const fam=pid.split('-')[1],MR=pid==='m1-corner'||pid==='vr-hull'?[0,.5]:pid.startsWith('bwb-')?(fam==='tilt'||fam==='hull'?[.45,.4]:[.05,.5]):{frame:[.85,.32],hull:[.55,.32],batt:[.55,.32],corner:[.35,.45],thruster:[.05,.42],brackets:[0,.5],mounts:[0,.5],side:[0,.5],skids:[0,.45],tray:[0,.5]}[fam]||[.1,.5];
     m.material=new T.MeshStandardMaterial({color:col,emissive:0x000000,metalness:MR[0],roughness:MR[1],side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
     if(!/m2-(frame|thruster)/.test(pid))m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry,32),edgeMat));
-    m.userData={pid,base:col.clone(),dim:col.clone().lerp(new T.Color(0x16324a).convertSRGBToLinear(),.85)};meshes.push(m)});
+    m.userData={pid,glow:0,base:col.clone(),dim:col.clone().lerp(new T.Color(0x16324a).convertSRGBToLinear(),.85)};if(m.userData.glow)m.material.emissive.copy(col).multiplyScalar(m.userData.glow);meshes.push(m)});
    const box=new T.Box3().setFromObject(o),c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3()).length()||1;
    o.position.sub(c);sc.add(o);
    cam.position.set(sz*.8,sz*.46,sz*.9);cam.near=sz/25;cam.far=sz*10;
@@ -1111,7 +1175,7 @@ async function mountVehicle(el){
    const coarse=matchMedia('(pointer:coarse)').matches;
    if(coarse){ctl.touches={ONE:null,TWO:T.TOUCH.DOLLY_ROTATE};r.domElement.style.touchAction='pan-y';el.querySelector('.hint').textContent='Two fingers to spin · tap a part'}
    let hid=null,vis=false,dirty=true;
-   const vr=el.querySelector('.vread');const setHi=id=>{if(id===hid)return;hid=id;dirty=true;const pp=id&&PARTS.find(x=>x.id===id);vr.hidden=!pp;if(pp)vr.textContent=pp.t;meshes.forEach(m=>{const on=!id||m.userData.pid===id,M=m.material;M.color.copy(on?m.userData.base:m.userData.dim);M.emissive.copy(M.color).multiplyScalar(id&&on?.35:0)})};
+   const vr=el.querySelector('.vread');const setHi=id=>{if(id===hid)return;hid=id;dirty=true;const pp=id&&PARTS.find(x=>x.id===id);vr.hidden=!pp;if(pp)vr.textContent=pp.t;meshes.forEach(m=>{const on=!id||m.userData.pid===id,M=m.material;M.color.copy(on?m.userData.base:m.userData.dim);M.emissive.copy(M.color).multiplyScalar(id&&on?.35:(m.userData.glow||0))})};
    const size=()=>{const w=el.clientWidth,h=el.clientHeight;if(w&&h){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}};
    const ro=new ResizeObserver(size);ro.observe(el);size();
    const ray=new T.Raycaster(),pt=new T.Vector2();
@@ -1139,11 +1203,11 @@ async function mountVehicle(el){
  }catch(e){fail(e)}
 }
 const mvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mvo.unobserve(e.target);mountVehicle(e.target)}}),{rootMargin:'400px'});
-const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760,MB={m1:'3.8',m2:'8.1'};
+const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760,MB={m1:'4.2',m2:'8.1',vr:'5.8',bwb:'0.7'};
 $$('.mv').forEach(el=>{const v=el.dataset.v;
  if(!LITE)return mvo.observe(el);
  const msg=el.querySelector('.vmsg');msg.hidden=true;
- const im=document.createElement('img');im.className='poster';im.alt=VEH[v].name+' 3D model';im.src=(v==='m1'?'marv1':'marv2')+'-poster.webp';
+ const im=document.createElement('img');im.className='poster';im.alt=VEH[v].name+' 3D model';im.src=VEH[v].poster;
  const bt=document.createElement('button');bt.className='load3d';bt.type='button';bt.textContent='Tap to load the 3D model ('+MB[v]+' MB)';
  const hn2=el.querySelector('.hint');hn2.hidden=true;bt.onclick=()=>{im.remove();bt.remove();hn2.hidden=false;msg.hidden=false;mountVehicle(el)};el.append(im,bt)});
 /* ---------- before/after ---------- */
